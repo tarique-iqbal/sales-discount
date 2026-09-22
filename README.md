@@ -36,7 +36,7 @@ Jest
 
 - Install the script
 ```shell
-$ git clone https://github.com/tarique-iqbal/sales-promotion.git
+$ git clone git@github.com:tarique-iqbal/sales-promotion.git
 $ cd /path/to/project/directory
 $ npm install
 ```
@@ -91,3 +91,22 @@ $ npm run test:coverage
 ```
 
 Test-cases, test unit and integration tests.
+
+## Linting
+
+```shell
+$ npm run lint
+```
+
+## Running with Docker
+
+```shell
+$ docker build -t sales-promotion .
+$ docker run --rm sales-promotion
+Original amount: €154
+Applied discounts:
+  Promotion 1: -€22
+  Promotion 2: -€10
+  Promotion 3: -€5
+Final amount: €117
+```
