@@ -24,6 +24,15 @@ describe('BasketService', () => {
     expect(basketService.getProducts()).toEqual([]);
   });
 
+  it('should remove only one unit when multiple units share an id', () => {
+    const product: Product = { id: '1', name: 'Headphones', price: 25 };
+    basketService.addProduct(product);
+    basketService.addProduct(product);
+    basketService.removeProduct('1');
+
+    expect(basketService.getProducts()).toEqual([product]);
+  });
+
   it('should clear the basket', () => {
     const product: Product = { id: '1', name: 'Headphones', price: 25 };
     basketService.addProduct(product);

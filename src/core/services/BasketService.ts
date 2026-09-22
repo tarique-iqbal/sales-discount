@@ -12,11 +12,15 @@ export class BasketService implements IBasketService {
   }
 
   removeProduct(productId: string): void {
-    this.products = this.products.filter((product) => product.id !== productId);
+    const index = this.products.findIndex(
+      (product) => product.id === productId,
+    );
+    if (index === -1) return;
+    this.products.splice(index, 1);
   }
 
   getProducts(): Product[] {
-    return this.products;
+    return [...this.products];
   }
 
   clearBasket(): void {
