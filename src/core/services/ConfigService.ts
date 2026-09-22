@@ -10,6 +10,9 @@ export class ConfigService {
   }
 
   get<T>(key: string): T {
+    if (!this.config.has(key)) {
+      throw new Error(`Missing config value for key: ${key}`);
+    }
     return this.config.get(key) as T;
   }
 }
