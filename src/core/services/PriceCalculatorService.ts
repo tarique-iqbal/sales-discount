@@ -30,6 +30,12 @@ export class PriceCalculatorService implements IPriceCalculatorService {
       }
     });
 
+    if (totalDiscount > originalAmount) {
+      throw new Error(
+        `Total discount (${totalDiscount}) exceeds original amount (${originalAmount}).`,
+      );
+    }
+
     const finalAmount = originalAmount - totalDiscount;
 
     return {
