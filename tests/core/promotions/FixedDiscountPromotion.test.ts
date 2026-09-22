@@ -30,13 +30,7 @@ describe('FixedDiscountPromotion', () => {
   });
 
   it('should throw an error if the discount amount is greater than the minimum spend', () => {
-    const invalidPromotion = new FixedDiscountPromotion(60, 50);
-    const productList = [
-      new Product('3', 'Book', 30),
-      new Product('4', 'T-shirt', 30),
-    ];
-
-    expect(() => invalidPromotion.apply(productList, 60)).toThrow(
+    expect(() => new FixedDiscountPromotion(60, 50)).toThrow(
       'The minimum spend must be greater than the discount amount.',
     );
   });

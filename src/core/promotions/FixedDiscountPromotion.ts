@@ -10,7 +10,13 @@ export class FixedDiscountPromotion implements IPromotion {
   constructor(
     private readonly discountAmount: number,
     private readonly minimumSpend: number,
-  ) {}
+  ) {
+    if (this.discountAmount > this.minimumSpend) {
+      throw new Error(
+        'The minimum spend must be greater than the discount amount.',
+      );
+    }
+  }
 
   getExecutionOrder(): number {
     return FixedDiscountPromotion.EXECUTION_ORDER;
@@ -19,12 +25,6 @@ export class FixedDiscountPromotion implements IPromotion {
   apply(products: Product[], totalAfterDiscounts: number): number {
     if (!products.length) {
       throw new Error('The basket is empty! It must contain the product.');
-    }
-
-    if (this.discountAmount > this.minimumSpend) {
-      throw new Error(
-        'The minimum spend must be greater than the discount amount.',
-      );
     }
 
     if (totalAfterDiscounts < this.minimumSpend) {

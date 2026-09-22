@@ -51,16 +51,7 @@ describe('CheckoutService', () => {
   });
 
   it('should throw an error if the discount amount is greater than the minimum spend', () => {
-    promotions = [new FixedDiscountPromotion(200, 100)];
-    checkoutService = new CheckoutService(
-      promotions,
-      basketService,
-      priceCalculatorService,
-    );
-
-    basketService.addProduct(new Product('1', 'Cheap Product', 150));
-
-    expect(() => checkoutService.checkout()).toThrow(
+    expect(() => new FixedDiscountPromotion(200, 100)).toThrow(
       'The minimum spend must be greater than the discount amount.',
     );
   });
