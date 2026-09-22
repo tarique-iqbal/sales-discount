@@ -20,12 +20,12 @@ export class BuyOverOneProductPromotion implements IPromotion {
 
     if (eligibleProducts.length <= 1) return 0;
 
-    if (!eligibleProducts[0].reducePrice) {
+    if (typeof eligibleProducts[0].reducePrice !== 'number') {
       throw new Error('Reduced price must contain a numeric value.');
     }
 
     const discountPerUnit =
-      eligibleProducts[0].price - eligibleProducts[0].reducePrice!;
+      eligibleProducts[0].price - eligibleProducts[0].reducePrice;
 
     return eligibleProducts.length * discountPerUnit;
   }
