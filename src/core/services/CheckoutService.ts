@@ -22,10 +22,10 @@ export class CheckoutService implements ICheckoutService {
     const originalAmount =
       this.priceCalculatorService.calculateOriginalAmount(products);
 
-    sortPromotions(this.promotions);
+    const sortedPromotions = sortPromotions(this.promotions);
     return this.priceCalculatorService.applyPromotions(
       products,
-      this.promotions,
+      sortedPromotions,
       originalAmount,
     );
   }
